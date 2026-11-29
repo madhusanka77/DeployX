@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials.json
+
+# Build artifacts
+dist/
+build/
+coverage/
+.deployx-builds/
+
+# Logs
+logs/
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local service data
+postgres-data/
+jenkins-data/
+sonarqube-data/
+
+# Local backups
+*.bak
+*.backup
+*.zip
