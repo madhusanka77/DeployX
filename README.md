@@ -2,6 +2,15 @@
 
 **Automated Cloud Deployment & CI/CD Platform**
 
+## Live Demo
+
+[🚀 Launch DeployX](https://deployx-showcase.pages.dev/)
+
+[📊 Explore Demo Dashboard](https://deployx-showcase.pages.dev/dashboard)
+
+The hosted version is a read-only public showcase.
+The functional deployment engine runs locally.
+
 DeployX is a local-first developer workspace for configuring, building and publishing trusted static websites and React/Vite applications to Cloudflare Pages. It brings GitHub authentication, Docker-based builds, Jenkins validation, deployment history, rollback and operational metrics into one interface.
 
 > V1.0 is a single-instance portfolio prototype, not a public multi-tenant hosting service. Published websites are hosted on Cloudflare Pages; the DeployX control plane and build workers run locally.
