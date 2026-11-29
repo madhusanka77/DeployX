@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Dashboard from "./Dashboard.jsx";
+import DemoDashboard from "./DemoDashboard.jsx";
+
+// Public deployments never mount the backend-connected workspace.
+const showcase = import.meta.env.MODE === "showcase" || !["localhost", "127.0.0.1", "[::1]", "::1"].includes(window.location.hostname);
+const LocalDashboard = showcase ? null : lazy(() => import("./Dashboard.jsx"));
 
 import {
   Rocket,
@@ -44,7 +48,7 @@ const features = [
     icon: ShieldCheck,
     title: "Secure Pipeline",
     description:
-      "Improve software quality with automated verification and security scanning.",
+      "Validate commits with Jenkins and verify build artifacts before publishing.",
   },
   {
     icon: RefreshCw,
@@ -56,7 +60,7 @@ const features = [
     icon: Activity,
     title: "Real-time Monitoring",
     description:
-      "Track deployment progress, build logs and application status.",
+      "Track build logs, deployment outcomes and backend performance metrics.",
   },
 ];
 
@@ -99,10 +103,10 @@ const technologies = [
   "Docker",
   "Jenkins",
   "GitHub",
-  "SonarQube",
+  "Express.js",
   "Cloudflare",
-  "Redis",
-  "Grafana",
+  "Vite",
+  "REST API",
 ];
 
 function LandingPage() {
@@ -189,7 +193,7 @@ function LandingPage() {
 
             <div className="fade-up mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-sm text-cyan-300">
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-              Next-generation deployment platform
+              {showcase ? "Portfolio showcase · Read-only demo" : "Local-first deployment platform"}
             </div>
 
             <h1 className="fade-up text-5xl font-bold leading-tight tracking-tight sm:text-7xl lg:text-8xl">
@@ -209,11 +213,11 @@ function LandingPage() {
             <div className="fade-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
               <a
-                href="#get-started"
+                href={showcase ? "/dashboard" : "#get-started"}
                 className="flex items-center gap-3 rounded-xl bg-cyan-400 px-8 py-4 font-bold text-black shadow-[0_0_30px_rgba(34,211,238,0.2)] transition hover:scale-105 hover:bg-cyan-300"
               >
                 <Rocket size={20} />
-                Start Deploying
+                {showcase ? "Explore Demo" : "Start Deploying"}
                 <ArrowRight size={18} />
               </a>
 
@@ -361,7 +365,7 @@ function LandingPage() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-gray-400">
-            Our planned architecture combines modern development,
+            Our implemented prototype combines modern development,
             DevOps and cloud technologies.
           </p>
 
@@ -400,12 +404,12 @@ function LandingPage() {
               className="mx-auto mt-8 inline-flex items-center gap-3 rounded-xl bg-cyan-400 px-8 py-4 font-semibold text-black transition hover:bg-cyan-300"
             >
               <Rocket size={22} />
-              Open Developer Dashboard
+              {showcase ? "Open Demo Dashboard" : "Open Developer Dashboard"}
               <ArrowRight size={18} />
             </Link>
 
             <p className="mt-4 text-xs text-gray-500">
-              Local preview — GitHub authentication and cloud deployment are coming soon.
+              {showcase ? "Public showcase only. Explore sample project history without signing in. Actual builds, authentication and deployments run in the local prototype." : "Local workspace — GitHub authentication and trusted repository builds require the configured backend."}
             </p>
 
           </div>
@@ -444,7 +448,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={showcase ? <DemoDashboard /> : <Suspense fallback={<div className="min-h-screen bg-[#05070b] p-10 text-white">Loading workspace…</div>}><LocalDashboard /></Suspense>} />
         <Route path="*" element={<LandingPage />} />
       </Routes>
     </BrowserRouter>
